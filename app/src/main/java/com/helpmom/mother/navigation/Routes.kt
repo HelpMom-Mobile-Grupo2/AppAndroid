@@ -13,4 +13,8 @@ object Routes {
     const val INVITE_PARTNER = "invite_partner"
     const val SYMPTOM = "symptom"
     const val ALERT = "alert"
+    const val SUCCESS = "success/{title}/{message}"
+
+    fun success(title: String, message: String) =
+        "success/${android.net.Uri.encode(title)}/${android.net.Uri.encode(message)}"
 }

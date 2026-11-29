@@ -19,6 +19,7 @@ import androidx.navigation.NavGraph.Companion.findStartDestination
 import androidx.navigation.compose.*
 import com.helpmom.mother.HelpMomApp
 import com.helpmom.mother.R
+import com.helpmom.mother.core.ui.SuccessScreen
 import com.helpmom.mother.feature.alerts.ui.PasaLaVozSheet
 import com.helpmom.mother.feature.auth.ui.LoginScreen
 import com.helpmom.mother.feature.auth.ui.PregnancySetupScreen
@@ -164,7 +165,13 @@ fun HelpMomNavHost() {
                         }
                     }
                 }
-                composable(Routes.PREGNANCY_SETUP) { PregnancySetupScreen { nav.navigate(Routes.HOME) { popUpTo(Routes.PREGNANCY_SETUP) { inclusive = true } } } }
+                composable(Routes.PREGNANCY_SETUP) {
+                    PregnancySetupScreen {
+                        nav.navigate(Routes.success("¡Todo listo!", "Tu embarazo quedó configurado. Ya puedes seguir tu progreso semana a semana.")) {
+                            popUpTo(Routes.PREGNANCY_SETUP) { inclusive = true }
+                        }
+                    }
+                }
                 composable(Routes.HOME) { HomeScreen(
                     onBody = { nav.navigate(Routes.BODY) }, onSymptom = { nav.navigate(Routes.SYMPTOM) },
                     onLearning = { nav.navigate(Routes.LEARNING) }, onProfile = { nav.navigate(Routes.PROFILE) },
@@ -175,11 +182,38 @@ fun HelpMomNavHost() {
                 composable(Routes.BODY) { BodyScreen(onBack = { nav.popBackStack() }, onSymptom = { nav.navigate(Routes.SYMPTOM) }) }
                 composable(Routes.ASSISTANT) { ChatScreen() }
                 composable(Routes.LEARNING) { LearningScreen() }
-                composable(Routes.SYMPTOM) { SymptomScreen { nav.popBackStack() } }
+                composable(Routes.SYMPTOM) {
+                    SymptomScreen(
+                        onBack = { nav.popBackStack() },
+                        onSaved = {
+                            nav.navigate(Routes.success("¡Síntoma registrado!", "Lo guardamos en tu historial para que puedas revisarlo cuando quieras.")) {
+                                popUpTo(Routes.SYMPTOM) { inclusive = true }
+                            }
+                        }
+                    )
+                }
                 composable(Routes.ALERT) {
                     PasaLaVozSheet(
                         onDismiss = { nav.popBackStack() },
-                        onInvite = { nav.navigate(Routes.INVITE_PARTNER) { popUpTo(Routes.ALERT) { inclusive = true } } }
+                        onInvite = { nav.navigate(Routes.INVITE_PARTNER) { popUpTo(Routes.ALERT) { inclusive = true } } },
+                        onSent = { partner ->
+                            nav.navigate(Routes.success("¡$partner fue notificado!", "Le avisamos para que pueda ayudarte lo antes posible.")) {
+                                popUpTo(Routes.ALERT) { inclusive = true }
+                            }
+                        }
+                    )
+                }
+                composable(Routes.SUCCESS) { backStackEntry ->
+                    SuccessScreen(
+                        title = backStackEntry.arguments?.getString("title").orEmpty(),
+                        message = backStackEntry.arguments?.getString("message").orEmpty(),
+                        onHome = {
+                            // Vuelve a Inicio quitando todo lo que quedó encima. Si Inicio no está
+                            // en la pila (primer uso tras configurar el embarazo), queda como raíz.
+                            if (!nav.popBackStack(Routes.HOME, inclusive = false)) {
+                                nav.navigate(Routes.HOME) { popUpTo(nav.graph.id) { inclusive = true } }
+                            }
+                        }
                     )
                 }
                 composable(Routes.PROFILE) { ProfileScreen(onInvite = { nav.navigate(Routes.INVITE_PARTNER) }, onTerms = { nav.navigate(Routes.TERMS) }, onSignedOut = { nav.navigate(Routes.LOGIN) { popUpTo(nav.graph.id) { inclusive = true } } }) }

@@ -27,6 +27,9 @@ class TelemetryViewModel(
         private set
     var symptoms: List<SymptomDto> by mutableStateOf(emptyList())
         private set
+    /** true cuando una medición se acaba de guardar; la pantalla muestra un Snackbar y lo consume. */
+    var measurementSaved: Boolean by mutableStateOf(false)
+        private set
 
     /** Medición roja recién tomada que todavía no se cerró. Abre el modal de emergencia. */
     var pendingEmergency: MeasurementEntity? by mutableStateOf(null)
@@ -63,6 +66,7 @@ class TelemetryViewModel(
                 val measurement = dto.toEntity()
                 state = UiState.Success(measurement)
                 if (measurement.healthLight == 3) pendingEmergency = measurement
+                measurementSaved = true
                 repository.refreshHistory()
             }.onFailure { err ->
                 errorMessage = if (err is java.io.IOException) {
@@ -73,6 +77,10 @@ class TelemetryViewModel(
             }
             isSaving = false
         }
+    }
+
+    fun consumeMeasurementSaved() {
+        measurementSaved = false
     }
 
     fun dismissEmergency() {

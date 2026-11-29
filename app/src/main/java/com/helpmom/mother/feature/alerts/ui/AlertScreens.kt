@@ -35,7 +35,7 @@ import com.helpmom.mother.core.ui.theme.HealthRedContainer
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
-fun PasaLaVozSheet(onDismiss: () -> Unit, onInvite: () -> Unit = {}) {
+fun PasaLaVozSheet(onDismiss: () -> Unit, onInvite: () -> Unit = {}, onSent: (partnerName: String) -> Unit = {}) {
     val app = LocalContext.current.applicationContext as HelpMomApp
     val vm: PasaLaVozViewModel = viewModel(factory = object : ViewModelProvider.Factory {
         @Suppress("UNCHECKED_CAST")
@@ -51,6 +51,11 @@ fun PasaLaVozSheet(onDismiss: () -> Unit, onInvite: () -> Unit = {}) {
     }
 
     val partnerDisplayName = vm.partnerName ?: "tu acompañante"
+
+    // Al enviar con éxito se abre la pantalla de confirmación.
+    LaunchedEffect(vm.sent) {
+        if (vm.sent) onSent(vm.partnerName ?: "Tu acompañante")
+    }
 
     ModalBottomSheet(
         onDismissRequest = onDismiss,

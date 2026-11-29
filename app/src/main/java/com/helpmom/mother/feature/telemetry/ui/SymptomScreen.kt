@@ -20,7 +20,7 @@ import java.time.OffsetDateTime
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
-fun SymptomScreen(onSaved: () -> Unit) {
+fun SymptomScreen(onBack: () -> Unit, onSaved: () -> Unit) {
     val app = LocalContext.current.applicationContext as HelpMomApp
     val scope = rememberCoroutineScope()
     var description by rememberSaveable { mutableStateOf("") }
@@ -36,7 +36,7 @@ fun SymptomScreen(onSaved: () -> Unit) {
         TopAppBar(
             title = { Text("Registrar Síntoma", fontWeight = FontWeight.Bold, fontSize = 18.sp) },
             navigationIcon = {
-                IconButton(onClick = onSaved) {
+                IconButton(onClick = onBack) {
                     Icon(Icons.AutoMirrored.Rounded.ArrowBack, contentDescription = "Atrás")
                 }
             },

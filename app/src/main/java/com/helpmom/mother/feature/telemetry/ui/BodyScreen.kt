@@ -34,6 +34,7 @@ import com.helpmom.mother.core.ui.theme.HealthRedContainer
 import com.helpmom.mother.feature.alerts.ui.EmergencyDialog
 import com.helpmom.mother.feature.pregnancy.data.SymptomDto
 import com.helpmom.mother.feature.pregnancy.domain.timeAgoLabel
+import kotlinx.coroutines.launch
 import kotlin.random.Random
 
 /** Colores del semáforo: 1 verde, 2 ámbar, 3 rojo. */
@@ -87,9 +88,20 @@ fun BodyScreen(
     var heartRate by remember { mutableFloatStateOf(140f) }
     var temperature by remember { mutableFloatStateOf(36.8f) }
 
+    val snackbarHostState = remember { SnackbarHostState() }
+
     // Al volver de "Registrar síntoma" se recarga la lista.
     LaunchedEffect(Unit) { vm.loadSymptoms() }
 
+    val scope = rememberCoroutineScope()
+    LaunchedEffect(vm.measurementSaved) {
+        if (vm.measurementSaved) {
+            vm.consumeMeasurementSaved()
+            scope.launch { snackbarHostState.showSnackbar("Medición guardada") }
+        }
+    }
+
+    Box(Modifier.fillMaxSize()) {
     Column(
         modifier = Modifier
             .fillMaxSize()
@@ -241,6 +253,14 @@ fun BodyScreen(
                 Text("Tomar medición (simulada)", fontWeight = FontWeight.Bold)
             }
         }
+    }
+
+    SnackbarHost(
+        hostState = snackbarHostState,
+        modifier = Modifier
+            .align(Alignment.BottomCenter)
+            .padding(bottom = 140.dp)
+    )
     }
 
     // Modal de emergencia: se abre con cada medición roja nueva.
