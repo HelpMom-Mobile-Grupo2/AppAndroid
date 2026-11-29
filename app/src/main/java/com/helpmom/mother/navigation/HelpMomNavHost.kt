@@ -147,10 +147,13 @@ fun HelpMomNavHost() {
                     }
                 }
                 composable(Routes.TERMS) {
-                    TermsScreen {
-                        // Desde Perfil solo se vuelve atrás; en el primer uso se sigue al login.
-                        if (nav.previousBackStackEntry != null) nav.popBackStack()
-                        else nav.navigate(Routes.LOGIN) { popUpTo(Routes.TERMS) { inclusive = true } }
+                    // Desde Perfil se abre solo para leer; en el primer uso se aceptan y se sigue al login.
+                    if (nav.previousBackStackEntry != null) {
+                        TermsScreen(readOnly = true, onBack = { nav.popBackStack() })
+                    } else {
+                        TermsScreen(onAccepted = {
+                            nav.navigate(Routes.LOGIN) { popUpTo(Routes.TERMS) { inclusive = true } }
+                        })
                     }
                 }
                 composable(Routes.LOGIN) {
