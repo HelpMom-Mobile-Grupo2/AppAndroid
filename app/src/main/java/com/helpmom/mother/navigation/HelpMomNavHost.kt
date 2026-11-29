@@ -216,7 +216,7 @@ fun HelpMomNavHost() {
                         }
                     )
                 }
-                composable(Routes.PROFILE) { ProfileScreen(onInvite = { nav.navigate(Routes.INVITE_PARTNER) }, onTerms = { nav.navigate(Routes.TERMS) }, onSignedOut = { nav.navigate(Routes.LOGIN) { popUpTo(nav.graph.id) { inclusive = true } } }) }
+                composable(Routes.PROFILE) { ProfileScreen(onBack = { nav.popBackStack() }, onInvite = { nav.navigate(Routes.INVITE_PARTNER) }, onTerms = { nav.navigate(Routes.TERMS) }, onSignedOut = { nav.navigate(Routes.LOGIN) { popUpTo(nav.graph.id) { inclusive = true } } }) }
                 composable(Routes.INVITE_PARTNER) { InvitePartnerScreen(onBack = { nav.popBackStack() }) }
             }
         }

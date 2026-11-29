@@ -24,6 +24,7 @@ import androidx.compose.ui.graphics.painter.ColorPainter
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import coil3.compose.AsyncImage
 import com.google.gson.Gson
@@ -236,6 +237,7 @@ private fun ArticleList(
     }
 }
 
+@OptIn(ExperimentalMaterial3Api::class)
 @Composable
 private fun ArticleDetail(
     article: Article,
@@ -244,21 +246,26 @@ private fun ArticleDetail(
     onBack: () -> Unit,
     onToggleSave: () -> Unit
 ) {
+    Column(Modifier.fillMaxSize()) {
+    if (showBack) {
+        TopAppBar(
+            title = { Text(article.title, fontWeight = FontWeight.Bold, maxLines = 1, overflow = TextOverflow.Ellipsis) },
+            navigationIcon = {
+                IconButton(onClick = onBack) {
+                    Icon(Icons.AutoMirrored.Rounded.ArrowBack, contentDescription = "Atrás")
+                }
+            },
+            colors = TopAppBarDefaults.topAppBarColors(containerColor = MaterialTheme.colorScheme.surface)
+        )
+    }
     Column(
         modifier = Modifier
-            .fillMaxSize()
+            .weight(1f)
+            .fillMaxWidth()
             .verticalScroll(rememberScrollState())
             .padding(16.dp),
         verticalArrangement = Arrangement.spacedBy(14.dp)
     ) {
-        if (showBack) {
-            Row(verticalAlignment = Alignment.CenterVertically) {
-                IconButton(onClick = onBack) {
-                    Icon(Icons.AutoMirrored.Rounded.ArrowBack, contentDescription = "Volver a la lista")
-                }
-                Text("Volver a la lista", fontWeight = FontWeight.Bold)
-            }
-        }
         AsyncImage(
             model = article.imageUrl,
             contentDescription = "Imagen: ${article.title}",
@@ -281,5 +288,6 @@ private fun ArticleDetail(
         ) {
             Text(if (isSaved) "Quitar de guardados" else "Guardar artículo", fontWeight = FontWeight.Bold)
         }
+    }
     }
 }
