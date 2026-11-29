@@ -171,7 +171,7 @@ fun HomeScreen(
                     }
                     Box(
                         modifier = Modifier
-                            .size(40.dp)
+                            .size(48.dp)
                             .clip(CircleShape)
                             .background(MaterialTheme.colorScheme.secondaryContainer)
                             .clickable { onProfile() },
