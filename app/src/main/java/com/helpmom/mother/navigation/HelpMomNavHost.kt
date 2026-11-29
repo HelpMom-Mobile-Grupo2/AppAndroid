@@ -147,11 +147,13 @@ fun HelpMomNavHost() {
                     }
                 }
                 composable(Routes.TERMS) {
-                    TermsScreen {
-                        // Desde Perfil solo se vuelve atrás; en el primer uso se sigue al login.
-                        if (nav.previousBackStackEntry != null) nav.popBackStack()
-                        else nav.navigate(Routes.LOGIN) { popUpTo(Routes.TERMS) { inclusive = true } }
-                    }
+                    // Desde Perfil solo se leen (con flecha de atrás); en el primer uso hay que aceptarlos.
+                    val fromProfile = nav.previousBackStackEntry != null
+                    TermsScreen(
+                        readOnly = fromProfile,
+                        onBack = { nav.popBackStack() },
+                        onAccepted = { nav.navigate(Routes.LOGIN) { popUpTo(Routes.TERMS) { inclusive = true } } }
+                    )
                 }
                 composable(Routes.LOGIN) {
                     LoginScreen {

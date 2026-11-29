@@ -197,54 +197,6 @@ fun LoginScreen(onAuthenticated: () -> Unit) {
     }
 }
 
-@Composable
-fun TermsScreen(onAccepted: () -> Unit) {
-    val app = LocalContext.current.applicationContext as HelpMomApp
-    var accepted by rememberSaveable { mutableStateOf(false) }
-    val scope = rememberCoroutineScope()
-
-    Column(
-        modifier = Modifier
-            .fillMaxSize()
-            .padding(24.dp),
-        verticalArrangement = Arrangement.spacedBy(16.dp)
-    ) {
-        Text("Términos y Condiciones", style = MaterialTheme.typography.headlineMedium, fontWeight = FontWeight.Bold)
-        Card(
-            modifier = Modifier.weight(1f),
-            shape = RoundedCornerShape(16.dp),
-            colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface)
-        ) {
-            Text(
-                text = "Bienvenida a HelpMom. La aplicación proporciona información de seguimiento gestacional y herramientas de apoyo prenatal. Esta información no reemplaza el criterio médico profesional ni constituye diagnóstico clínico.",
-                modifier = Modifier
-                    .padding(16.dp)
-                    .verticalScroll(rememberScrollState()),
-                style = MaterialTheme.typography.bodyMedium
-            )
-        }
-        Row(verticalAlignment = Alignment.CenterVertically) {
-            Checkbox(checked = accepted, onCheckedChange = { accepted = it })
-            Text("Leí y acepto los términos y condiciones de uso", modifier = Modifier.padding(start = 8.dp))
-        }
-        Button(
-            enabled = accepted,
-            onClick = {
-                scope.launch {
-                    app.container.sessionStore.acceptTerms(System.currentTimeMillis())
-                    onAccepted()
-                }
-            },
-            modifier = Modifier
-                .fillMaxWidth()
-                .heightIn(min = 52.dp),
-            shape = RoundedCornerShape(14.dp)
-        ) {
-            Text("Aceptar y Continuar", fontWeight = FontWeight.Bold)
-        }
-    }
-}
-
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun PregnancySetupScreen(onComplete: () -> Unit) {
