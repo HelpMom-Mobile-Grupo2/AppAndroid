@@ -25,7 +25,7 @@ import com.helpmom.mother.HelpMomApp
 import com.helpmom.mother.core.database.MeasurementEntity
 import com.helpmom.mother.core.network.formatForPhone
 import com.helpmom.mother.core.ui.UiState
-import com.helpmom.mother.core.ui.theme.HealthAmber
+import com.helpmom.mother.core.ui.theme.HealthAmberText
 import com.helpmom.mother.core.ui.theme.HealthAmberContainer
 import com.helpmom.mother.core.ui.theme.HealthGreen
 import com.helpmom.mother.core.ui.theme.HealthGreenContainer
@@ -40,7 +40,7 @@ import kotlin.random.Random
 /** Colores del semáforo: 1 verde, 2 ámbar, 3 rojo. */
 private fun lightColors(healthLight: Int): Pair<Color, Color> = when (healthLight) {
     3 -> HealthRed to HealthRedContainer
-    2 -> HealthAmber to HealthAmberContainer
+    2 -> HealthAmberText to HealthAmberContainer
     else -> HealthGreen to HealthGreenContainer
 }
 
@@ -150,7 +150,7 @@ fun BodyScreen(
                         }
                         Pill(
                             text = if (vm.state is UiState.Offline) "Sin conexión" else "Sync OK",
-                            color = if (vm.state is UiState.Offline) HealthAmber else HealthGreen,
+                            color = if (vm.state is UiState.Offline) HealthAmberText else HealthGreen,
                             container = if (vm.state is UiState.Offline) HealthAmberContainer else HealthGreenContainer
                         )
                     }

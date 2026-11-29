@@ -104,7 +104,7 @@ fun PasaLaVozSheet(onDismiss: () -> Unit, onInvite: () -> Unit = {}, onSent: (pa
                 val isSelected = selectedType == typeId
                 val borderColor = if (isSelected) MaterialTheme.colorScheme.secondary else MaterialTheme.colorScheme.outlineVariant
                 val containerColor = if (isSelected) MaterialTheme.colorScheme.secondaryContainer.copy(alpha = 0.4f) else MaterialTheme.colorScheme.surface
-                val textColor = if (isSelected) MaterialTheme.colorScheme.secondary else MaterialTheme.colorScheme.onSurface
+                val textColor = if (isSelected) Color(0xFFA8432A) else MaterialTheme.colorScheme.onSurface
 
                 Surface(
                     modifier = Modifier
